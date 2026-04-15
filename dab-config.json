@@ -1,0 +1,535 @@
+{
+  "$schema": "https://github.com/Azure/data-api-builder/releases/download/v1.7.92/dab.draft.schema.json",
+  "data-source": {
+    "database-type": "mssql",
+    "connection-string": "Server=srvDbDevDWAG.trusthss.com;Database=ReportingDW;User Id=tbastra;Password=average-snitch5;TrustServerCertificate=True;Encrypt=True;",
+    "options": {
+      "set-session-context": false
+    }
+  },
+  "runtime": {
+    "rest": {
+      "enabled": true,
+      "path": "/api",
+      "request-body-strict": true
+    },
+    "graphql": {
+      "enabled": true,
+      "path": "/graphql",
+      "allow-introspection": true
+    },
+    "mcp": {
+      "enabled": true,
+      "path": "/mcp",
+      "dml-tools": {
+        "describe-entities": true,
+        "create-record": false,
+        "read-records": true,
+        "update-record": false,
+        "delete-record": false,
+        "execute-entity": true
+      }
+    },
+    "host": {
+      "cors": {
+        "origins": [],
+        "allow-credentials": false
+      },
+      "mode": "production"
+    }
+  },
+  "entities": {
+    "bdgAccessoryZoneCost": {
+      "source": { "object": "dbo.bdgAccessoryZoneCost", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "bdgAccessoryZoneCost", "plural": "bdgAccessoryZoneCosts" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "bdgAccessoryZonePrice": {
+      "source": { "object": "dbo.bdgAccessoryZonePrice", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "bdgAccessoryZonePrice", "plural": "bdgAccessoryZonePrices" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "bdgBusinessModelRetailerProvider": {
+      "source": { "object": "dbo.bdgBusinessModelRetailerProvider", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "bdgBusinessModelRetailerProvider", "plural": "bdgBusinessModelRetailerProviders" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "bdgProductRetailerZone": {
+      "source": { "object": "dbo.bdgProductRetailerZone", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "bdgProductRetailerZone", "plural": "bdgProductRetailerZones" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "bdgProductZone": {
+      "source": { "object": "dbo.bdgProductZone", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "bdgProductZone", "plural": "bdgProductZones" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "bdgProductZoneCost": {
+      "source": { "object": "dbo.bdgProductZoneCost", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "bdgProductZoneCost", "plural": "bdgProductZoneCosts" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "bdgProductZonePrice": {
+      "source": { "object": "dbo.bdgProductZonePrice", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "bdgProductZonePrice", "plural": "bdgProductZonePrices" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "bdgProviderCrew": {
+      "source": { "object": "dbo.bdgProviderCrew", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "bdgProviderCrew", "plural": "bdgProviderCrews" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "bdgProviderManufacturer": {
+      "source": { "object": "dbo.bdgProviderManufacturer", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "bdgProviderManufacturer", "plural": "bdgProviderManufacturers" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "bdgProviderPartner": {
+      "source": { "object": "dbo.bdgProviderPartner", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "bdgProviderPartner", "plural": "bdgProviderPartners" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimAccessory": {
+      "source": { "object": "dbo.dimAccessory", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimAccessory", "plural": "dimAccessories" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimAccount": {
+      "source": { "object": "dbo.dimAccount", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimAccount", "plural": "dimAccounts" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimAccountType": {
+      "source": { "object": "dbo.dimAccountType", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimAccountType", "plural": "dimAccountTypes" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimBusinessModel": {
+      "source": { "object": "dbo.dimBusinessModel", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimBusinessModel", "plural": "dimBusinessModels" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimBusinessType": {
+      "source": { "object": "dbo.dimBusinessType", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimBusinessType", "plural": "dimBusinessTypes" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimCategory": {
+      "source": { "object": "dbo.dimCategory", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimCategory", "plural": "dimCategories" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimContact": {
+      "source": { "object": "dbo.dimContact", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimContact", "plural": "dimContacts" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimContactPhone": {
+      "source": { "object": "dbo.dimContactPhone", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimContactPhone", "plural": "dimContactPhones" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimCrew": {
+      "source": { "object": "dbo.dimCrew", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimCrew", "plural": "dimCrews" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimCustomer": {
+      "source": { "object": "dbo.dimCustomer", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimCustomer", "plural": "dimCustomers" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimCustomerCalendar": {
+      "source": { "object": "dbo.dimCustomerCalendar", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimCustomerCalendar", "plural": "dimCustomerCalendars" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimDate": {
+      "source": { "object": "dbo.dimDate", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimDate", "plural": "dimDates" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimEstimateType": {
+      "source": { "object": "dbo.dimEstimateType", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimEstimateType", "plural": "dimEstimateTypes" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimEstimator": {
+      "source": { "object": "dbo.dimEstimator", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimEstimator", "plural": "dimEstimators" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimEventType": {
+      "source": { "object": "dbo.dimEventType", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimEventType", "plural": "dimEventTypes" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimFinanceProgram": {
+      "source": { "object": "dbo.dimFinanceProgram", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimFinanceProgram", "plural": "dimFinancePrograms" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimFinancingProgramStatus": {
+      "source": { "object": "dbo.dimFinancingProgramStatus", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimFinancingProgramStatus", "plural": "dimFinancingProgramStatuses" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimItemType": {
+      "source": { "object": "dbo.dimItemType", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimItemType", "plural": "dimItemTypes" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimLaborItem": {
+      "source": { "object": "dbo.dimLaborItem", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimLaborItem", "plural": "dimLaborItems" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimManufacturer": {
+      "source": { "object": "dbo.dimManufacturer", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimManufacturer", "plural": "dimManufacturers" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimMedalliaSurvey": {
+      "source": { "object": "dbo.dimMedalliaSurvey", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimMedalliaSurvey", "plural": "dimMedalliaSurveys" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimPartner": {
+      "source": { "object": "dbo.dimPartner", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimPartner", "plural": "dimPartners" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimPaymentMethod": {
+      "source": { "object": "dbo.dimPaymentMethod", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimPaymentMethod", "plural": "dimPaymentMethods" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimPaymentSource": {
+      "source": { "object": "dbo.dimPaymentSource", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimPaymentSource", "plural": "dimPaymentSources" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimPaymentType": {
+      "source": { "object": "dbo.dimPaymentType", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimPaymentType", "plural": "dimPaymentTypes" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimPostalCode": {
+      "source": { "object": "dbo.dimPostalCode", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimPostalCode", "plural": "dimPostalCodes" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimProduct": {
+      "source": { "object": "dbo.dimProduct", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimProduct", "plural": "dimProducts" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimProject": {
+      "source": { "object": "dbo.dimProject", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimProject", "plural": "dimProjects" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimProjectEstimate": {
+      "source": { "object": "dbo.dimProjectEstimate", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimProjectEstimate", "plural": "dimProjectEstimates" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimProjectEstimateItem": {
+      "source": { "object": "dbo.dimProjectEstimateItem", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimProjectEstimateItem", "plural": "dimProjectEstimateItems" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimProjectEstimateItemType": {
+      "source": { "object": "dbo.dimProjectEstimateItemType", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimProjectEstimateItemType", "plural": "dimProjectEstimateItemTypes" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimProvider": {
+      "source": { "object": "dbo.dimProvider", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimProvider", "plural": "dimProviders" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimProviderBond": {
+      "source": { "object": "dbo.dimProviderBond", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimProviderBond", "plural": "dimProviderBonds" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimProviderInsurance": {
+      "source": { "object": "dbo.dimProviderInsurance", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimProviderInsurance", "plural": "dimProviderInsurances" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimProviderLicense": {
+      "source": { "object": "dbo.dimProviderLicense", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimProviderLicense", "plural": "dimProviderLicenses" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimRecruiter": {
+      "source": { "object": "dbo.dimRecruiter", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimRecruiter", "plural": "dimRecruiters" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimRetailer": {
+      "source": { "object": "dbo.dimRetailer", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimRetailer", "plural": "dimRetailers" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimServicePaymentType": {
+      "source": { "object": "dbo.dimServicePaymentType", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimServicePaymentType", "plural": "dimServicePaymentTypes" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimSource": {
+      "source": { "object": "dbo.dimSource", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimSource", "plural": "dimSources" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimSourceOrigin": {
+      "source": { "object": "dbo.dimSourceOrigin", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimSourceOrigin", "plural": "dimSourceOrigins" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimSpecialist": {
+      "source": { "object": "dbo.dimSpecialist", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimSpecialist", "plural": "dimSpecialists" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimSubcategory": {
+      "source": { "object": "dbo.dimSubcategory", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimSubcategory", "plural": "dimSubcategories" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimSundry": {
+      "source": { "object": "dbo.dimSundry", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimSundry", "plural": "dimSundries" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimSurvey": {
+      "source": { "object": "dbo.dimSurvey", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimSurvey", "plural": "dimSurveys" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimSurveyQuestion": {
+      "source": { "object": "dbo.dimSurveyQuestion", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimSurveyQuestion", "plural": "dimSurveyQuestions" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimTimeOfDay": {
+      "source": { "object": "dbo.dimTimeOfDay", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimTimeOfDay", "plural": "dimTimesOfDay" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimTransType": {
+      "source": { "object": "dbo.dimTransType", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimTransType", "plural": "dimTransTypes" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimUser": {
+      "source": { "object": "dbo.dimUser", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimUser", "plural": "dimUsers" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimVendor": {
+      "source": { "object": "dbo.dimVendor", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimVendor", "plural": "dimVendors" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimWorkOrder": {
+      "source": { "object": "dbo.dimWorkOrder", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimWorkOrder", "plural": "dimWorkOrders" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimWorkOrderForm": {
+      "source": { "object": "dbo.dimWorkOrderForm", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimWorkOrderForm", "plural": "dimWorkOrderForms" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimWorkOrderStatus": {
+      "source": { "object": "dbo.dimWorkOrderStatus", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimWorkOrderStatus", "plural": "dimWorkOrderStatuses" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimWOStatus": {
+      "source": { "object": "dbo.dimWOStatus", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimWOStatus", "plural": "dimWOStatuses" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "dimZone": {
+      "source": { "object": "dbo.dimZone", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "dimZone", "plural": "dimZones" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctAccountTerritory": {
+      "source": { "object": "dbo.fctAccountTerritory", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctAccountTerritory", "plural": "fctAccountTerritories" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctAccpacTransaction": {
+      "source": { "object": "dbo.fctAccpacTransaction", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctAccpacTransaction", "plural": "fctAccpacTransactions" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctAcctEntry": {
+      "source": { "object": "dbo.fctAcctEntry", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctAcctEntry", "plural": "fctAcctEntries" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctBudget": {
+      "source": { "object": "dbo.fctBudget", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctBudget", "plural": "fctBudgets" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctMedalliaSurveyAnswer": {
+      "source": { "object": "dbo.fctMedalliaSurveyAnswer", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctMedalliaSurveyAnswer", "plural": "fctMedalliaSurveyAnswers" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctPayment": {
+      "source": { "object": "dbo.fctPayment", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctPayment", "plural": "fctPayments" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctProjectEstimateItemProjectEstimate": {
+      "source": { "object": "dbo.fctProjectEstimateItemProjectEstimate", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctProjectEstimateItemProjectEstimate", "plural": "fctProjectEstimateItemProjectEstimates" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctProviderRecruitingStatus": {
+      "source": { "object": "dbo.fctProviderRecruitingStatus", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctProviderRecruitingStatus", "plural": "fctProviderRecruitingStatuses" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctProviderStatus": {
+      "source": { "object": "dbo.fctProviderStatus", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctProviderStatus", "plural": "fctProviderStatuses" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctReturn": {
+      "source": { "object": "dbo.fctReturn", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctReturn", "plural": "fctReturns" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctVariableFinancingProgramOffer": {
+      "source": { "object": "dbo.fctVariableFinancingProgramOffer", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctVariableFinancingProgramOffer", "plural": "fctVariableFinancingProgramOffers" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctWorkOrderPayment": {
+      "source": { "object": "dbo.fctWorkOrderPayment", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctWorkOrderPayment", "plural": "fctWorkOrderPayments" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctWorkOrderProcessDetail": {
+      "source": { "object": "dbo.fctWorkOrderProcessDetail", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctWorkOrderProcessDetail", "plural": "fctWorkOrderProcessDetails" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctWorkOrderProviderPayment": {
+      "source": { "object": "dbo.fctWorkOrderProviderPayment", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctWorkOrderProviderPayment", "plural": "fctWorkOrderProviderPayments" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctWorkOrderSalesAPITransactions": {
+      "source": { "object": "dbo.fctWorkOrderSalesAPITransactions", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctWorkOrderSalesAPITransactions", "plural": "fctWorkOrderSalesAPITransactionsList" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctWorkOrderService": {
+      "source": { "object": "dbo.fctWorkOrderService", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctWorkOrderService", "plural": "fctWorkOrderServices" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "fctWorkOrderSurveyDetail": {
+      "source": { "object": "dbo.fctWorkOrderSurveyDetail", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "fctWorkOrderSurveyDetail", "plural": "fctWorkOrderSurveyDetails" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    },
+    "FiscalPeriods": {
+      "source": { "object": "dbo.FiscalPeriods", "type": "table" },
+      "graphql": { "enabled": true, "type": { "singular": "FiscalPeriod", "plural": "FiscalPeriods" } },
+      "rest": { "enabled": true },
+      "permissions": [{ "role": "anonymous", "actions": [{ "action": "read" }] }]
+    }
+  }
+}
